@@ -16,6 +16,11 @@ The question: which p-values actually give BH its guarantee on seasonal, autocor
 - **With perfectly clean calibration** (an oracle), FDR is 9.0–9.6% across the three worlds, and recall 94–96% on the realistic and held-out worlds. That checks the guarantee at the target itself.
 - **The obvious shortcut fails.** Removing the detector's *own* alerts from calibration is a feedback loop. Its FDR exceeds the 10% target: 15% on the realistic world, and up to 20% on a held-out seed.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/results-dark.svg">
+  <img src="assets/results-light.svg" alt="Removing day-old incidents keeps conformal alerts under the 10% target. robust z-score 55.9%; Gaussian z-score 45.1%; conformal, own alerts removed 15.1%; conformal, day-old incidents removed 1.3%">
+</picture>
+
 ## Method
 
 **Traffic** ([`src/world.py`](src/world.py)). 200 zones, 42 days of 5-minute request counts (Poisson around a log-rate made of):
