@@ -1,5 +1,7 @@
 # Alerting on thousands of traffic series with a false-discovery guarantee
 
+[![tests](https://github.com/solomonriaz/conformal-traffic-alerts/actions/workflows/tests.yml/badge.svg)](https://github.com/solomonriaz/conformal-traffic-alerts/actions/workflows/tests.yml)
+
 A CDN watches request rates for many zones, customers or POPs at once. Each one alerts when traffic looks anomalous. With 200 series checked every 5 minutes there are 2,400 tests an hour. A per-series threshold set at a 1-in-20 false-alarm rate floods the on-call: about 120 false alerts an hour.
 
 The goal is a bound on the **false discovery rate (FDR)**: the share of alerts that are false. That needs valid p-values plus the [Benjamini-Hochberg](https://www.jstor.org/stable/2346101) (BH) procedure.
